@@ -22,6 +22,16 @@ try! Data("junk".utf8).write(to: file)
 precondition(History(file: file).entries.isEmpty)
 precondition(FileManager.default.fileExists(atPath: file.path + ".damaged"))
 
+// History from before the rename moves over once, and never replaces newer history.
+let old = file.deletingLastPathComponent().appending(path: "old/history.json")
+let new = file.deletingLastPathComponent().appending(path: "new/history.json")
+History(file: old).put("from before")
+History.adopt(old, as: new)
+precondition(History(file: new).entries.map(\.text) == ["from before"] && !FileManager.default.fileExists(atPath: old.path))
+History(file: old).put("stale")
+History.adopt(old, as: new)
+precondition(History(file: new).entries.map(\.text) == ["from before"])
+
 // Talk key.
 var key = TalkKey()
 func check(_ got: TalkKey.Action, _ want: TalkKey.Action, line: UInt = #line) { precondition(got == want, "\(got), wanted \(want)", line: line) }

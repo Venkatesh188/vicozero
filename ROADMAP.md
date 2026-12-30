@@ -1,6 +1,6 @@
 # Roadmap
 
-Where SayFeather is going. These are plans, not promises, and there are no dates yet.
+Where VicoZero is going. These are plans, not promises, and there are no dates yet.
 
 Two rules apply to all of it. Audio and text stay on your computer. The basic app stays small, so anything heavy is an optional download.
 

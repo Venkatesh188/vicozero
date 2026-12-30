@@ -12,7 +12,23 @@ final class History: ObservableObject {
     @Published private(set) var entries: [Entry] = []
     private let file: URL
 
-    init(file: URL = URL.applicationSupportDirectory.appending(path: "SayFeather/history.json")) {
+    static var defaultFile: URL {
+        let file = URL.applicationSupportDirectory.appending(path: "VicoZero/history.json")
+        adopt(URL.applicationSupportDirectory.appending(path: "SayFeather/history.json"), as: file)
+        return file
+    }
+
+    /// The app used to be called SayFeather: bring its history along. Moved, so Clear really clears it.
+    static func adopt(_ old: URL, as new: URL) {
+        let files = FileManager.default
+        guard !files.fileExists(atPath: new.path), files.fileExists(atPath: old.path) else { return }
+        do {
+            try files.createDirectory(at: new.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+            try files.moveItem(at: old, to: new)
+        } catch { NSLog("Could not move the old history: %@", "\(error)") }
+    }
+
+    init(file: URL = History.defaultFile) {
         self.file = file
         guard let data = try? Data(contentsOf: file) else { return } // First run.
         do { entries = try JSONDecoder().decode([Entry].self, from: data) } catch {
@@ -49,7 +65,8 @@ final class Model: ObservableObject {
     enum State { case loading, idle, recording, finishing }
     @Published var state = State.loading
     @Published var liveText = ""
-    @Published var talkKey = KeyChoice(rawValue: UserDefaults.standard.string(forKey: "talkKey") ?? "") ?? .rightCommand {
+    @Published var talkKey = KeyChoice(rawValue: UserDefaults.standard.string(forKey: "talkKey")
+        ?? UserDefaults(suiteName: "io.github.sayfeather")?.string(forKey: "talkKey") ?? "") ?? .rightCommand {
         didSet { UserDefaults.standard.set(talkKey.rawValue, forKey: "talkKey") }
     }
     @Published var problem: String?
@@ -77,10 +94,10 @@ struct MainView: View {
     var body: some View {
         VStack(spacing: 0) {
             if !model.micAllowed {
-                permission("SayFeather can't hear you. Allow the microphone.", pane: "Privacy_Microphone")
+                permission("VicoZero can't hear you. Allow the microphone.", pane: "Privacy_Microphone")
             }
             if !model.keyAllowed {
-                permission("\(model.talkKey.short) won't work until you allow Accessibility. Already on? Remove SayFeather with the – button, then add it again.", pane: "Privacy_Accessibility")
+                permission("\(model.talkKey.short) won't work until you allow Accessibility. Already on? Remove VicoZero with the – button, then add it again.", pane: "Privacy_Accessibility")
             }
             recorder.padding(24)
             Divider()

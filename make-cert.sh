@@ -1,8 +1,8 @@
 #!/bin/bash
 # Optional. Creates a signing certificate on this Mac so rebuilt apps keep their Accessibility permission.
-# Without it, macOS treats every rebuild as a new app. To undo: delete "SayFeather Local" in Keychain Access.
+# Without it, macOS treats every rebuild as a new app. To undo: delete "VicoZero Local" in Keychain Access.
 set -euo pipefail
-NAME="SayFeather Local"
+NAME="VicoZero Local"
 security find-certificate -c "$NAME" >/dev/null 2>&1 && { echo "\"$NAME\" already exists."; exit 0; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT # The key only stays in your keychain.
 cat > "$T/c.cnf" <<CNF

@@ -1,4 +1,4 @@
-//! SayFeather for Windows: hold Right Ctrl, speak, release. The text is pasted where your cursor is.
+//! VicoZero for Windows: hold Right Ctrl, speak, release. The text is pasted where your cursor is.
 //! All speech recognition runs in-process with TinyASR. There are no network calls.
 #![cfg_attr(windows, windows_subsystem = "windows")] // No console window.
 
@@ -23,5 +23,5 @@ fn main() {
     #[cfg(windows)]
     win::run();
     #[cfg(not(windows))]
-    eprintln!("On this system, only this works: SayFeather --transcribe file.wav");
+    eprintln!("On this system, only this works: VicoZero --transcribe file.wav");
 }

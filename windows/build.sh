@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds windows/SayFeather-windows.zip from this Mac. Run setup.sh first.
+# Builds windows/VicoZero-windows.zip from this Mac. Run setup.sh first.
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=$(cd .. && pwd)
@@ -14,7 +14,7 @@ cargo build -q --release
 mkdir -p "$CARGO_TARGET_DIR/release/models" && cp "$ROOT"/vendor/models/* "$CARGO_TARGET_DIR/release/models/"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 say -o "$T/a.wav" --data-format=LEI16@16000 "The meeting is on Monday. Please review the budget before then."
-got=$("$CARGO_TARGET_DIR/release/SayFeather" --transcribe "$T/a.wav")
+got=$("$CARGO_TARGET_DIR/release/VicoZero" --transcribe "$T/a.wav")
 echo "Speech check: $got"
 [[ "$got" == *"meeting is on Monday"*"review the budget"* ]] || { echo "FAIL: wrong transcript"; exit 1; }
 
@@ -23,11 +23,11 @@ export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="$RUSTLIB/aarch64-apple-darwin/
 export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS="-C linker-flavor=ld.lld -C link-self-contained=yes -L native=$LIBS"
 cargo build --release --target x86_64-pc-windows-gnu
 
-OUT=$T/SayFeather
+OUT=$T/VicoZero
 mkdir -p "$OUT/models"
-cp "$CARGO_TARGET_DIR/x86_64-pc-windows-gnu/release/SayFeather.exe" "$OUT/"
+cp "$CARGO_TARGET_DIR/x86_64-pc-windows-gnu/release/VicoZero.exe" "$OUT/"
 cp "$ROOT"/vendor/models/* "$OUT/models/"
 cp "$ROOT/LICENSE" "$ROOT/NOTICE" "$OUT/"
-rm -f SayFeather-windows.zip
-(cd "$T" && zip -qr "$ROOT/windows/SayFeather-windows.zip" SayFeather)
-echo "Built windows/SayFeather-windows.zip ($(du -h SayFeather-windows.zip | cut -f1))"
+rm -f VicoZero-windows.zip
+(cd "$T" && zip -qr "$ROOT/windows/VicoZero-windows.zip" VicoZero)
+echo "Built windows/VicoZero-windows.zip ($(du -h VicoZero-windows.zip | cut -f1))"

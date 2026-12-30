@@ -1,5 +1,6 @@
 vendor/
+VicoZero.app/
 SayFeather.app/
-windows/SayFeather-windows.zip
+windows/VicoZero-windows.zip
 .DS_Store
 .signing

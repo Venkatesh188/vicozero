@@ -68,9 +68,9 @@ thread_local! { // All used on the window's thread only.
 pub fn run() {
     unsafe {
         // Two copies would paste everything twice.
-        CreateMutexW(null(), 0, w!("SayFeather.SingleInstance"));
+        CreateMutexW(null(), 0, w!("VicoZero.SingleInstance"));
         if GetLastError() == ERROR_ALREADY_EXISTS {
-            MessageBoxW(null_mut(), w!("SayFeather is already running. Hold Right Ctrl and speak."), w!("SayFeather"), MB_OK);
+            MessageBoxW(null_mut(), w!("VicoZero is already running. Hold Right Ctrl and speak."), w!("VicoZero"), MB_OK);
             return;
         }
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
@@ -79,7 +79,7 @@ pub fn run() {
         let class = WNDCLASSW {
             lpfnWndProc: Some(wndproc),
             hInstance: instance,
-            lpszClassName: w!("SayFeather"),
+            lpszClassName: w!("VicoZero"),
             hCursor: LoadCursorW(null_mut(), IDC_ARROW),
             ..std::mem::zeroed()
         };
@@ -87,10 +87,10 @@ pub fn run() {
         // One window: the overlay. It never takes focus or clicks, and it also receives our messages.
         let hwnd = CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_LAYERED | WS_EX_TRANSPARENT,
-            class.lpszClassName, w!("SayFeather"), WS_POPUP, 0, 0, 0, 0, null_mut(), null_mut(), instance, null(),
+            class.lpszClassName, w!("VicoZero"), WS_POPUP, 0, 0, 0, 0, null_mut(), null_mut(), instance, null(),
         );
         if hwnd.is_null() {
-            MessageBoxW(null_mut(), w!("SayFeather could not create its window."), w!("SayFeather"), MB_ICONERROR);
+            MessageBoxW(null_mut(), w!("VicoZero could not create its window."), w!("VicoZero"), MB_ICONERROR);
             return;
         }
         SetLayeredWindowAttributes(hwnd, 0, 235, LWA_ALPHA);
@@ -128,7 +128,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
             },
             MSG_READY => {
                 STATE.set(State::Idle);
-                flash(hwnd, "SayFeather is ready. Hold Right Ctrl and speak.");
+                flash(hwnd, "VicoZero is ready. Hold Right Ctrl and speak.");
             }
             MSG_LIVE => {
                 let text = take_text(lparam);
@@ -151,7 +151,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
                 let text = take_text(lparam);
                 if STATE.get() == State::Loading { // Nothing works without the model.
                     hide(hwnd);
-                    MessageBoxW(null_mut(), wide(&text).as_ptr(), w!("SayFeather"), MB_ICONERROR);
+                    MessageBoxW(null_mut(), wide(&text).as_ptr(), w!("VicoZero"), MB_ICONERROR);
                     PostQuitMessage(1);
                 } else {
                     STATE.set(State::Ignoring);
@@ -538,7 +538,7 @@ fn tray(hwnd: HWND, action: NOTIFY_ICON_MESSAGE) {
         data.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
         data.uCallbackMessage = MSG_TRAY;
         data.hIcon = LoadIconW(null_mut(), IDI_APPLICATION);
-        for (to, from) in data.szTip.iter_mut().zip(wide("SayFeather: hold Right Ctrl and speak")) {
+        for (to, from) in data.szTip.iter_mut().zip(wide("VicoZero: hold Right Ctrl and speak")) {
             *to = from;
         }
         Shell_NotifyIconW(action, &data);
@@ -549,7 +549,7 @@ fn tray_menu(hwnd: HWND) {
     unsafe {
         let menu = CreatePopupMenu();
         AppendMenuW(menu, MF_STRING, MENU_COPY, w!("Copy last dictation"));
-        AppendMenuW(menu, MF_STRING, MENU_QUIT, w!("Quit SayFeather"));
+        AppendMenuW(menu, MF_STRING, MENU_QUIT, w!("Quit VicoZero"));
         let mut at = std::mem::zeroed();
         GetCursorPos(&mut at);
         SetForegroundWindow(hwnd); // Without this the menu stays open when you click elsewhere.

@@ -24,9 +24,9 @@ jobs:
       - run: say -o speech.wav --data-format=LEI16@16000 "The meeting is on Monday. Please review the budget before then."
       - uses: actions/upload-artifact@v7
         with:
-          name: SayFeather-windows
+          name: VicoZero-windows
           path: |
-            windows/SayFeather-windows.zip
+            windows/VicoZero-windows.zip
             speech.wav
 
   windows:
@@ -37,10 +37,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: SayFeather-windows
+          name: VicoZero-windows
           path: build
-      - run: Expand-Archive build/windows/SayFeather-windows.zip app
-      - run: ./windows/test.ps1 -App app/SayFeather -Speech build/speech.wav
+      - run: Expand-Archive build/windows/VicoZero-windows.zip app
+      - run: ./windows/test.ps1 -App app/VicoZero -Speech build/speech.wav
       - uses: actions/upload-artifact@v7
         if: always()
         with:

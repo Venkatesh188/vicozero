@@ -1,14 +1,16 @@
-<img src="docs/icon.png" width="96" alt="SayFeather icon: a feather made of sound-wave bars">
+<img src="docs/icon.png" width="96" alt="VicoZero icon: a feather made of sound-wave bars">
 
-# SayFeather
+# VicoZero
 
-**Dictation, light as a feather.** Hold a key, talk, let go. Your words land wherever your cursor is.
+**Voice typing that stays on your Mac.** Hold a key, talk, let go. Your words land wherever your cursor is.
 
-[Website](https://venkatesh188.github.io/sayfeather/) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/Venkatesh188/sayfeather/issues/new/choose)
+[Website](https://venkatesh188.github.io/vicozero/) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/Venkatesh188/vicozero/issues/new/choose)
 
-SayFeather is a free, open-source voice-to-text app for Apple Silicon Macs. I use it for dictation and quick voice notes, and it can stand in for Wispr Flow if you mostly want to talk instead of type. Your Mac does the speech recognition itself. The whole thing is 42 MB, it works with the Wi-Fi off, and there's nothing to sign up for.
+VicoZero is a free, open-source voice-to-text app for Apple Silicon Macs. I use it for dictation and quick voice notes, and it can stand in for Wispr Flow if you mostly want to talk instead of type. Your Mac does the speech recognition itself. The whole thing is 42 MB, it works with the Wi-Fi off, and there's nothing to sign up for.
 
-<img src="docs/window.png" width="480" alt="The SayFeather window: a record button, a shortcut key picker and past dictations">
+<img src="docs/window.png" width="480" alt="The VicoZero window: a record button, a shortcut key picker and past dictations">
+
+VicoZero was first called SayFeather.
 
 ## Why I made this
 
@@ -16,7 +18,7 @@ Wispr Flow is good, but unlimited dictation costs $15 a month, and everything yo
 
 ## How it stacks up
 
-| | SayFeather | Wispr Flow |
+| | VicoZero | Wispr Flow |
 |---|---|---|
 | Size on my Mac | **42 MB** | 623 MB |
 | Where your voice goes | **Nowhere, it stays on your Mac** | [Their cloud](https://wisprflow.ai/data-controls) |
@@ -29,7 +31,7 @@ Wispr Flow is good, but unlimited dictation costs $15 a month, and everything yo
 
 If you need those last three, stick with Wispr Flow. If you just want to talk instead of type, try this.
 
-<sub>I measured both apps on an M4 Mac on December 30, 2026 (Wispr Flow 1.6.1959) and took prices from their site that day. SayFeather has no connection to Wispr.</sub>
+<sub>I measured both apps on an M4 Mac on December 30, 2026 (Wispr Flow 1.6.1959) and took prices from their site that day. VicoZero has no connection to Wispr.</sub>
 
 ## Using it
 
@@ -37,7 +39,7 @@ Hold **Right Command (⌘)** and talk. Let go, and the text gets pasted.
 
 For something longer, double-tap Right Command and put your hands down. Tap it once when you're done. You can keep typing or switch apps while it listens.
 
-Right Command already taken? Open SayFeather from the microphone icon in your menu bar and pick Right Option or Fn. Your past dictations are in there too.
+Right Command already taken? Open VicoZero from the microphone icon in your menu bar and pick Right Option or Fn. Your past dictations are in there too.
 
 You don't have to say "comma" or "period". It handles punctuation, capitals and paragraphs, and it usually drops the ums. Whatever was on your clipboard gets put back afterwards.
 
@@ -46,12 +48,12 @@ You don't have to say "comma" or "period". It handles punctuation, capitals and 
 I don't have a one-click download yet, so for now you'll need to build it. You need an Apple Silicon Mac on macOS 13 or newer, plus Apple's command line tools (`xcode-select --install`). Then:
 
 ```bash
-git clone https://github.com/Venkatesh188/sayfeather.git
-cd sayfeather
+git clone https://github.com/Venkatesh188/vicozero.git
+cd vicozero
 ./setup.sh
 ./make-cert.sh
 ./build.sh
-open SayFeather.app
+open VicoZero.app
 ```
 
 `setup.sh` downloads the speech model and builds TinyASR. That's the only part that needs the internet. If you don't have Rust, it keeps a private copy in `vendor/`, and you can delete that folder once the app is built.
@@ -64,7 +66,7 @@ The first time you open it, macOS asks for two things: the **microphone**, so it
 
 There's an early version, and I'll be straight with you: **it has never been run on a real PC**. It compiles, and the speech part works when I test it on my Mac. That's all I know so far.
 
-It's basic. You hold **Right Ctrl** to dictate, and there's no window, history or long notes. If you have a Windows 10 or 11 machine and a few minutes, please try it and [tell me what happens](https://github.com/Venkatesh188/sayfeather/issues).
+It's basic. You hold **Right Ctrl** to dictate, and there's no window, history or long notes. If you have a Windows 10 or 11 machine and a few minutes, please try it and [tell me what happens](https://github.com/Venkatesh188/vicozero/issues).
 
 You build it from a Mac, after `./setup.sh`:
 
@@ -73,13 +75,13 @@ You build it from a Mac, after `./setup.sh`:
 ./windows/build.sh
 ```
 
-`windows/setup.sh` uses the private Rust copy from `setup.sh`, which you only get if `cargo` isn't already on your PATH. Copy `windows/SayFeather-windows.zip` to the PC, extract everything, and run `SayFeather.exe`. It isn't signed, so Windows will probably grumble.
+`windows/setup.sh` uses the private Rust copy from `setup.sh`, which you only get if `cargo` isn't already on your PATH. Copy `windows/VicoZero-windows.zip` to the PC, extract everything, and run `VicoZero.exe`. It isn't signed, so Windows will probably grumble.
 
 ## Privacy
 
-SayFeather doesn't connect to anything. You don't have to take my word for it: `./test.sh` blocks all network access and checks that dictation still works.
+VicoZero doesn't connect to anything. You don't have to take my word for it: `./test.sh` blocks all network access and checks that dictation still works.
 
-Audio is never saved. The text of your last 500 dictations stays on your Mac so you can find it again, in `~/Library/Application Support/SayFeather/history.json`. There's a Clear button in the window. Long notes are saved every 15 seconds while you talk, so a crash won't eat your meeting.
+Audio is never saved. The text of your last 500 dictations stays on your Mac so you can find it again, in `~/Library/Application Support/VicoZero/history.json`. There's a Clear button in the window. Long notes are saved every 15 seconds while you talk, so a crash won't eat your meeting.
 
 ## How accurate is it?
 
@@ -89,7 +91,7 @@ TinyASR's published numbers for English are 7.8% of words wrong on one test (FLE
 
 Next on my list: a signed download, speaker labels in notes, better accuracy for accented English, and tidier notes. The details are in the [roadmap](ROADMAP.md).
 
-I'd love help. The most useful thing right now is testing on a real Windows PC. You don't need to write code for that. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest, and the issues tagged [good first issue](https://github.com/Venkatesh188/sayfeather/labels/good%20first%20issue) are a good place to start.
+I'd love help. The most useful thing right now is testing on a real Windows PC. You don't need to write code for that. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest, and the issues tagged [good first issue](https://github.com/Venkatesh188/vicozero/labels/good%20first%20issue) are a good place to start.
 
 ## Poking around the code
 
@@ -97,7 +99,7 @@ The Mac app is three Swift files. To run the tests, or transcribe a file without
 
 ```bash
 ./test.sh
-./SayFeather.app/Contents/MacOS/SayFeather --transcribe recording.wav
+./VicoZero.app/Contents/MacOS/VicoZero --transcribe recording.wav
 ```
 
 To measure accuracy on your own recordings, put `name.wav` and `name.txt` (what you said) in a folder and run `python3 scripts/wer.py that-folder`.
@@ -107,7 +109,7 @@ Want another language? Swap `en-ru-uk.tzf` and its checksum in `setup.sh`, the f
 ## Common questions
 
 **Is there a free, offline speech-to-text app for Mac?**
-SayFeather is one. It's Apache 2.0 licensed, needs no account and transcribes on your Mac. You need internet once, to download the model and build the app.
+VicoZero is one. It's Apache 2.0 licensed, needs no account and transcribes on your Mac. You need internet once, to download the model and build the app.
 
 **Can I use it to take notes by voice?**
 Yes. Double-tap the talk key, speak for as long as you like, then tap once to stop. Notes are saved in a searchable history. It doesn't label different speakers yet.

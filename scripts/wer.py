@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Word error rate of SayFeather on your own recordings.
+"""Word error rate of VicoZero on your own recordings.
 
-Usage: python3 scripts/wer.py FOLDER [path/to/SayFeather binary]
+Usage: python3 scripts/wer.py FOLDER [path/to/VicoZero binary]
 FOLDER holds pairs such as note1.wav and note1.txt (the words actually spoken).
 """
 import pathlib
@@ -30,7 +30,7 @@ def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     folder = pathlib.Path(sys.argv[1])
-    app = sys.argv[2] if len(sys.argv) == 3 else "SayFeather.app/Contents/MacOS/SayFeather"
+    app = sys.argv[2] if len(sys.argv) == 3 else "VicoZero.app/Contents/MacOS/VicoZero"
     total_errors = total_words = 0
     total_time = 0.0
     for wav in sorted(folder.glob("*.wav")):

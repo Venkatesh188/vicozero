@@ -1,4 +1,4 @@
-# Contributing to SayFeather
+# Contributing to VicoZero
 
 Thanks for helping. Testing, bug reports and docs count as much as code.
 
@@ -13,15 +13,15 @@ Thanks for helping. Testing, bug reports and docs count as much as code.
 You need an Apple Silicon Mac with macOS 13 or newer and Apple's command line tools.
 
 ```bash
-git clone https://github.com/Venkatesh188/sayfeather.git
-cd sayfeather
+git clone https://github.com/Venkatesh188/vicozero.git
+cd vicozero
 ./setup.sh      # downloads the model, needs internet
 ./make-cert.sh  # optional, keeps macOS permissions between rebuilds
 ./build.sh
 ./test.sh       # runs with the network blocked
 ```
 
-`build.sh` resets SayFeather's Accessibility permission when the app's signature changes, for example on your first build in a new folder. Allow it again in System Settings.
+`build.sh` resets VicoZero's Accessibility permission when the app's signature changes, for example on your first build in a new folder. Allow it again in System Settings.
 
 ## Where things are
 

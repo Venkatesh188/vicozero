@@ -1,4 +1,4 @@
-// SayFeather: hold the talk key (Right Command by default), speak, release. The text is pasted where your cursor is.
+// VicoZero: hold the talk key (Right Command by default), speak, release. The text is pasted where your cursor is.
 // Double-tap it for long, hands-free notes; tap once to stop.
 // All speech recognition runs in-process with TinyASR. This file makes no network calls.
 import AVFoundation
@@ -175,9 +175,9 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationDidFinishLaunching(_ note: Notification) {
         let menu = NSMenu()
-        menu.addItem(withTitle: "Open SayFeather", action: #selector(showWindow), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "Open VicoZero", action: #selector(showWindow), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Copy Last Dictation", action: #selector(copyLast), keyEquivalent: "").target = self
-        menu.addItem(withTitle: "Quit SayFeather", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit VicoZero", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         statusItem.menu = menu
         updateIcon()
         addMainMenu()
@@ -335,7 +335,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if window == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 480, height: 620),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            w.title = "SayFeather"
+            w.title = "VicoZero"
             w.contentView = NSHostingView(rootView: MainView(model: model))
             w.isReleasedWhenClosed = false
             w.delegate = self
@@ -360,7 +360,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
             for (name, action, key) in items { menu.addItem(withTitle: name, action: action, keyEquivalent: key) }
             main.addItem(withTitle: title, action: nil, keyEquivalent: "").submenu = menu
         }
-        add("SayFeather", [("Quit SayFeather", #selector(NSApplication.terminate), "q")])
+        add("VicoZero", [("Quit VicoZero", #selector(NSApplication.terminate), "q")])
         add("Edit", [("Cut", #selector(NSText.cut), "x"), ("Copy", #selector(NSText.copy(_:)), "c"),
                      ("Paste", #selector(NSText.paste), "v"), ("Select All", #selector(NSText.selectAll), "a")])
         add("Window", [("Close", #selector(NSWindow.performClose), "w"), ("Minimize", #selector(NSWindow.performMiniaturize), "m")])
@@ -430,11 +430,11 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func updateIcon() {
         let name = switch state { case .recording: "mic.fill"; case .loading, .finishing: "ellipsis"; case .idle: "mic" }
-        statusItem.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "SayFeather")
+        statusItem.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "VicoZero")
     }
 }
 
-// MARK: - Command line: SayFeather --transcribe file.wav
+// MARK: - Command line: VicoZero --transcribe file.wav
 
 /// Runs a file through the same path as the microphone. Used by test.sh.
 func transcribe(_ path: String) throws {

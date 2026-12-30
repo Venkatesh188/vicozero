@@ -1,8 +1,8 @@
-# Tests SayFeather.exe on Windows: speech, startup, and the Right Ctrl key.
-# Usage: powershell -File windows/test.ps1 -App C:\path\to\SayFeather -Speech speech.wav
+# Tests VicoZero.exe on Windows: speech, startup, and the Right Ctrl key.
+# Usage: powershell -File windows/test.ps1 -App C:\path\to\VicoZero -Speech speech.wav
 param([Parameter(Mandatory)] [string]$App, [Parameter(Mandatory)] [string]$Speech, [string]$Screenshots = "screenshots")
 $ErrorActionPreference = "Stop"
-$exe = Join-Path (Resolve-Path $App) "SayFeather.exe"
+$exe = Join-Path (Resolve-Path $App) "VicoZero.exe"
 New-Item -ItemType Directory -Force $Screenshots | Out-Null
 
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -26,7 +26,7 @@ function Check($ok, $what) {
     if (-not $ok) { Screenshot "failed"; throw "FAIL: $what" }
     Write-Host "ok: $what"
 }
-function OverlayVisible { [Win]::IsWindowVisible([Win]::FindWindow("SayFeather", "SayFeather")) }
+function OverlayVisible { [Win]::IsWindowVisible([Win]::FindWindow("VicoZero", "VicoZero")) }
 
 # Speech. Start-Process, because PowerShell doesn't wait for programs without a console.
 $out = New-TemporaryFile; $err = New-TemporaryFile

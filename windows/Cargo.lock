@@ -3,16 +3,16 @@
 version = 4
 
 [[package]]
-name = "sayfeather"
+name = "tinyasr"
+version = "0.1.0"
+
+[[package]]
+name = "vicozero"
 version = "0.1.0"
 dependencies = [
  "tinyasr",
  "windows-sys",
 ]
-
-[[package]]
-name = "tinyasr"
-version = "0.1.0"
 
 [[package]]
 name = "windows-sys"
