@@ -37,13 +37,13 @@ Check ($p.ExitCode -eq 0) "transcribe exits cleanly"
 Check ($text -match "meeting is on Monday" -and $text -match "review the budget") "transcript is right"
 
 # Startup.
-$app = Start-Process $exe -PassThru
+$running = Start-Process $exe -PassThru
 try {
     for ($i = 0; $i -lt 40 -and -not (OverlayVisible); $i++) { Start-Sleep -Milliseconds 250 }
     Check (OverlayVisible) "overlay appears at startup"
     Start-Sleep 2; Screenshot "started"
     Start-Sleep 6
-    Check (-not $app.HasExited) "still running after loading the model"
+    Check (-not $running.HasExited) "still running after loading the model"
     Check (-not (OverlayVisible)) "overlay hides once ready"
 
     # Hold Right Ctrl. It shows "Listening" with a microphone, or an error message without one.
@@ -53,8 +53,8 @@ try {
     [Win]::keybd_event(0xA3, 0x1D, 3, [UIntPtr]::Zero)
     Check $reacted "Right Ctrl brings up the overlay"
     Start-Sleep 4
-    Check (-not $app.HasExited) "still running after dictating"
+    Check (-not $running.HasExited) "still running after dictating"
 } finally {
-    if (-not $app.HasExited) { $app.Kill() }
+    if (-not $running.HasExited) { $running.Kill() }
 }
 Write-Host "PASS"
