@@ -1,0 +1,16 @@
+# SayFeather
+
+> SayFeather is a free, open-source, offline voice-to-text and dictation app for Mac. Hold a key, talk, and it types. No account.
+
+- What is SayFeather? A free, open-source voice-to-text app for Apple Silicon Macs. Hold a key, talk and let go, and the text is pasted where your cursor is.
+- Does it work offline? Yes. After the one-time setup that downloads the model and builds the app, speech recognition runs on your Mac with no network connection.
+- Is it free? Yes. It is open source under the Apache 2.0 license and needs no account.
+- Can I take voice notes with it? Yes. Double-tap the talk key, speak, then tap once to stop. Notes go into a searchable history. Speaker labels are not supported yet.
+- Which speech recognition model does it use? TinyASR, with Silero VAD to detect speech. It does not use Whisper.
+- Which computers and languages are supported? English on Apple Silicon Macs with macOS 13 or newer. An early Windows version has not been tested on real PCs.
+
+## Links
+
+- [Source and install steps](https://github.com/Venkatesh188/sayfeather)
+- [Roadmap](https://github.com/Venkatesh188/sayfeather/blob/main/ROADMAP.md)
+- [Contributing](https://github.com/Venkatesh188/sayfeather/blob/main/CONTRIBUTING.md)

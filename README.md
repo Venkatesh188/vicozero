@@ -4,13 +4,15 @@
 
 **Dictation, light as a feather.** Hold a key, talk, let go. Your words land wherever your cursor is.
 
-SayFeather is a free, open-source voice-to-text app for Apple Silicon Macs. Speech recognition runs on your own machine, so you can use it for dictation and quick voice notes as an alternative to Wispr Flow. The whole thing is 42 MB, it works with the Wi-Fi off, and there's nothing to sign up for.
+[Website](https://venkatesh188.github.io/sayfeather/) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/Venkatesh188/sayfeather/issues/new/choose)
+
+SayFeather is a free, open-source voice-to-text app for Apple Silicon Macs. I use it for dictation and quick voice notes, and it can stand in for Wispr Flow if you mostly want to talk instead of type. Your Mac does the speech recognition itself. The whole thing is 42 MB, it works with the Wi-Fi off, and there's nothing to sign up for.
 
 <img src="docs/window.png" width="480" alt="The SayFeather window: a record button, a shortcut key picker and past dictations">
 
 ## Why I made this
 
-Wispr Flow is good, but unlimited dictation costs $15 a month, and everything you say goes to their servers. Then I came across [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), a speech model that's only about 32 MB to download and surprisingly accurate. That seemed like enough to build a dictation app anyone could use for free, so here it is.
+Wispr Flow is good, but unlimited dictation costs $15 a month, and everything you say goes to their servers. Then I came across [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), a speech model that's only about 32 MB to download and surprisingly accurate. That seemed like enough to build a dictation app anyone could use for free, so I built one.
 
 ## How it stacks up
 
@@ -83,14 +85,11 @@ Audio is never saved. The text of your last 500 dictations stays on your Mac so 
 
 TinyASR's published numbers for English are 7.8% of words wrong on one test (FLEURS) and 12.1% on a harder one (Common Voice 17). In practice, expect to fix a word here and there, especially names.
 
-## What I want to do next
+## Help build it
 
-- A proper signed download, so nobody has to build anything
-- Meeting notes that show who said what
-- Better accuracy for people with accents, with the results published
-- More languages, since TinyASR has [models for 75 of them](https://huggingface.co/TelegramMessenger/TinyASR/tree/main/models)
+Next on my list: a signed download, speaker labels in notes, better accuracy for accented English, and tidier notes. The details are in the [roadmap](ROADMAP.md).
 
-I'd love help with any of it. Testing on Windows is the most useful thing right now. After that, recordings of accented English you're happy to share.
+I'd love help. The most useful thing right now is testing on a real Windows PC. You don't need to write code for that. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest, and the issues tagged [good first issue](https://github.com/Venkatesh188/sayfeather/labels/good%20first%20issue) are a good place to start.
 
 ## Poking around the code
 
@@ -100,6 +99,8 @@ The Mac app is three Swift files. To run the tests, or transcribe a file without
 ./test.sh
 ./SayFeather.app/Contents/MacOS/SayFeather --transcribe recording.wav
 ```
+
+To measure accuracy on your own recordings, put `name.wav` and `name.txt` (what you said) in a folder and run `python3 scripts/wer.py that-folder`.
 
 Want another language? Swap `en-ru-uk.tzf` and its checksum in `setup.sh`, the file name in `build.sh` and `main.swift`, and the `"en"` code in `main.swift`. On Windows, change the same two names in `windows/src/engine.rs`.
 

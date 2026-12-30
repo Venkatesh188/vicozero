@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SayFeather: free offline voice-to-text and dictation for Mac</title>
+<meta name="description" content="SayFeather is a free, open-source, offline voice-to-text and dictation app for Mac. Hold a key, talk, and it types. No account.">
+<link rel="canonical" href="https://venkatesh188.github.io/sayfeather/">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="SayFeather: free offline dictation for Mac">
+<meta property="og:description" content="SayFeather is a free, open-source, offline voice-to-text and dictation app for Mac. Hold a key, talk, and it types. No account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venkatesh188.github.io/sayfeather/">
+<meta property="og:image" content="https://venkatesh188.github.io/sayfeather/window.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "SayFeather", "url": "https://venkatesh188.github.io/sayfeather/", "image": "https://venkatesh188.github.io/sayfeather/window.png", "description": "Free, open-source, offline voice-to-text and dictation app for Mac.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 13 or newer (Apple Silicon)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "sameAs": "https://github.com/Venkatesh188/sayfeather", "author": {"@type": "Person", "name": "Venkatesh Shivandi", "url": "https://github.com/Venkatesh188"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SayFeather?", "acceptedAnswer": {"@type": "Answer", "text": "A free, open-source voice-to-text app for Apple Silicon Macs. Hold a key, talk and let go, and the text is pasted where your cursor is."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the one-time setup that downloads the model and builds the app, speech recognition runs on your Mac with no network connection."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under the Apache 2.0 license and needs no account."}}, {"@type": "Question", "name": "Can I take voice notes with it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Double-tap the talk key, speak, then tap once to stop. Notes go into a searchable history. Speaker labels are not supported yet."}}, {"@type": "Question", "name": "Which speech recognition model does it use?", "acceptedAnswer": {"@type": "Answer", "text": "TinyASR, with Silero VAD to detect speech. It does not use Whisper."}}, {"@type": "Question", "name": "Which computers and languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "English on Apple Silicon Macs with macOS 13 or newer. An early Windows version has not been tested on real PCs."}}]}]}</script>
+<style>
+:root{color-scheme:light dark;--a:#2f6fed}
+body{font:17px/1.65 -apple-system,system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:2rem 1.2rem}
+h1{font-size:2rem;line-height:1.2} h2{margin-top:2.6rem} h3{margin-bottom:.2rem}
+a{color:var(--a)} img{max-width:100%;height:auto}
+pre{overflow-x:auto;padding:1rem;border:1px solid #8884;border-radius:8px}
+.b{display:inline-block;padding:.5rem 1rem;border:1px solid var(--a);border-radius:8px;text-decoration:none;margin:0 .4rem .4rem 0}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.png" width="80" height="80" alt="SayFeather icon">
+<h1>SayFeather: free, offline voice-to-text for Mac</h1>
+<p>Hold a key, talk, let go. Your words land wherever your cursor is. Speech recognition runs on your own Mac, there's no account, and the app is 42 MB.</p>
+<p><a class="b" href="https://github.com/Venkatesh188/sayfeather#installing-it">Install from source</a><a class="b" href="https://github.com/Venkatesh188/sayfeather">GitHub</a><a class="b" href="https://github.com/Venkatesh188/sayfeather/blob/main/CONTRIBUTING.md">Contribute</a><a class="b" href="https://github.com/Venkatesh188/sayfeather/blob/main/ROADMAP.md">Roadmap</a></p>
+<img src="window.png" width="480" alt="The SayFeather window with a record button, shortcut picker and past dictations">
+
+<h2>How to use it</h2>
+<p><b>Dictate:</b> hold Right Command, speak, let go.<br>
+<b>Take a note:</b> double-tap Right Command, speak for as long as you like, tap once to stop.<br>
+You can switch to Right Option or Fn from the menu bar window, which also keeps your history.</p>
+
+<h2>Install</h2>
+<p>There's no one-click download yet. You need an Apple Silicon Mac on macOS 13 or newer and Apple's command line tools (<code>xcode-select --install</code>).</p>
+<pre><code>git clone https://github.com/Venkatesh188/sayfeather.git
+cd sayfeather
+./setup.sh
+./make-cert.sh
+./build.sh
+open SayFeather.app</code></pre>
+<p>On first launch, allow the microphone (to hear you) and Accessibility (to notice the key and paste).</p>
+
+<h2>How it works</h2>
+<p>The microphone audio is converted to 16 kHz and fed to <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a>, running inside the app, with <a href="https://github.com/snakers4/silero-vad">Silero VAD</a> to detect speech. When you let go, the text is pasted and your old clipboard is put back. Audio is never saved. The text of your last 500 dictations is stored on your Mac.</p>
+
+<h2>Limits today</h2>
+<p>English only. No AI rewriting, team features, sync or speaker labels. TinyASR publishes English word error rates of 7.8% on FLEURS and 12.1% on Common Voice 17, so expect to fix a word now and then, especially names.</p>
+
+<h2>Questions</h2>
+<h3>What is SayFeather?</h3><p>A free, open-source voice-to-text app for Apple Silicon Macs. Hold a key, talk and let go, and the text is pasted where your cursor is.</p><h3>Does it work offline?</h3><p>Yes. After the one-time setup that downloads the model and builds the app, speech recognition runs on your Mac with no network connection.</p><h3>Is it free?</h3><p>Yes. It is open source under the Apache 2.0 license and needs no account.</p><h3>Can I take voice notes with it?</h3><p>Yes. Double-tap the talk key, speak, then tap once to stop. Notes go into a searchable history. Speaker labels are not supported yet.</p><h3>Which speech recognition model does it use?</h3><p>TinyASR, with Silero VAD to detect speech. It does not use Whisper.</p><h3>Which computers and languages are supported?</h3><p>English on Apple Silicon Macs with macOS 13 or newer. An early Windows version has not been tested on real PCs.</p>
+
+<h2>Help build it</h2>
+<p>Test the Windows version, report words it gets wrong, or pick up a <a href="https://github.com/Venkatesh188/sayfeather/labels/good%20first%20issue">good first issue</a>.</p>
+</main>
+<footer><p>Apache 2.0. Made by <a href="https://github.com/Venkatesh188">Venkatesh Shivandi</a>. Not affiliated with Wispr or sayfeather.nl.</p></footer>
+</body>
+</html>
