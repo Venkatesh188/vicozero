@@ -1,0 +1,48 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      # Hide the runner's own Rust: windows/build.sh needs the private copy that setup.sh installs.
+      PATH: /usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./setup.sh
+      - run: ./build.sh
+      - run: ./test.sh
+      - run: ./windows/setup.sh
+      - run: ./windows/build.sh
+      - run: say -o speech.wav --data-format=LEI16@16000 "The meeting is on Monday. Please review the budget before then."
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SayFeather-windows
+          path: |
+            windows/SayFeather-windows.zip
+            speech.wav
+
+  windows:
+    needs: mac
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: SayFeather-windows
+          path: build
+      - run: Expand-Archive build/windows/SayFeather-windows.zip app
+      - run: ./windows/test.ps1 -App app/SayFeather -Speech build/speech.wav
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-screenshots
+          path: screenshots
