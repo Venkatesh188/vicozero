@@ -64,7 +64,7 @@ The first time you open it, macOS asks for two things: the **microphone**, so it
 
 ## What about Windows?
 
-There's an early version, and I'll be straight with you: **it has never been run on a real PC**. It compiles, and the speech part works when I test it on my Mac. That's all I know so far.
+There's an early version, and I'll be straight with you: **nobody has dictated into it on a real PC yet**. GitHub [tests it on a Windows machine](https://github.com/Venkatesh188/vicozero/actions/workflows/test.yml) whenever I change the code. It starts, turns a recording into text and notices when you hold the key. But that machine has no microphone, so speaking into it and pasting the text are still untested.
 
 It's basic. You hold **Right Ctrl** to dictate, and there's no window, history or long notes. If you have a Windows 10 or 11 machine and a few minutes, please try it and [tell me what happens](https://github.com/Venkatesh188/vicozero/issues).
 
