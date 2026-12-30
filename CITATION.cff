@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use SayFeather, please cite it as below."
+title: "SayFeather: offline voice-to-text dictation for Mac"
+type: software
+authors:
+  - family-names: Shivandi
+    given-names: Venkatesh
+repository-code: "https://github.com/Venkatesh188/sayfeather"
+license: Apache-2.0
+keywords: [dictation, speech-to-text, offline, macOS, voice notes]

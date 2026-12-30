@@ -4,7 +4,7 @@
 
 **Dictation, light as a feather.** Hold a key, talk, let go. Your words land wherever your cursor is.
 
-It's a free alternative to Wispr Flow for the Mac. The whole thing is 42 MB, it works with the Wi-Fi off, and there's nothing to sign up for.
+SayFeather is a free, open-source voice-to-text app for Apple Silicon Macs. Speech recognition runs on your own machine, so you can use it for dictation and quick voice notes as an alternative to Wispr Flow. The whole thing is 42 MB, it works with the Wi-Fi off, and there's nothing to sign up for.
 
 <img src="docs/window.png" width="480" alt="The SayFeather window: a record button, a shortcut key picker and past dictations">
 
@@ -102,6 +102,23 @@ The Mac app is three Swift files. To run the tests, or transcribe a file without
 ```
 
 Want another language? Swap `en-ru-uk.tzf` and its checksum in `setup.sh`, the file name in `build.sh` and `main.swift`, and the `"en"` code in `main.swift`. On Windows, change the same two names in `windows/src/engine.rs`.
+
+## Common questions
+
+**Is there a free, offline speech-to-text app for Mac?**
+SayFeather is one. It's Apache 2.0 licensed, needs no account and transcribes on your Mac. You need internet once, to download the model and build the app.
+
+**Can I use it to take notes by voice?**
+Yes. Double-tap the talk key, speak for as long as you like, then tap once to stop. Notes are saved in a searchable history. It doesn't label different speakers yet.
+
+**Which speech-to-text model does it use?**
+[TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), with [Silero VAD](https://github.com/snakers4/silero-vad) to detect speech. It doesn't use Whisper.
+
+**Does it send my voice anywhere?**
+No. There's no server, and audio is never saved. See [Privacy](#privacy).
+
+**Which languages and computers does it support?**
+English, on Apple Silicon Macs with macOS 13 or newer. The Windows version is untested on real PCs.
 
 ## License
 
