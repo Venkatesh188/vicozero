@@ -1,0 +1,5 @@
+vendor/
+SayFeather.app/
+windows/SayFeather-windows.zip
+.DS_Store
+.signing
